@@ -50,7 +50,8 @@ const persist = () => { try { localStorage.setItem('humsafar-trip', JSON.stringi
 
 // ---------- Render ----------
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
-const heart = id => `<button class="heart${saved.includes(id) ? ' on' : ''}" data-save="${id}" aria-label="Save to My Trip" aria-pressed="${saved.includes(id)}">${HEART}</button>`;
+const heartLabel = p => saved.includes(p.id) ? `Remove ${p.n} from My Trip` : `Save ${p.n} to My Trip`;
+const heart = p => `<button class="heart${saved.includes(p.id) ? ' on' : ''}" data-save="${p.id}" aria-label="${heartLabel(p)}" aria-pressed="${saved.includes(p.id)}">${HEART}</button>`;
 
 const card = (p, i) => `
 <article class="card rv" style="transition-delay:${(i % 4) * 80}ms" data-id="${p.id}">
@@ -58,7 +59,7 @@ const card = (p, i) => `
     <img src="assets/${p.id}.jpg" alt="${p.n}, ${p.s}" loading="lazy" onerror="imgFail(this)">
     <span class="stamp">SAVED</span>
   </div>
-  ${heart(p.id)}
+  ${heart(p)}
   <div class="body">
     <p class="meta">${p.s}</p>
     <h3>${p.n}</h3>
@@ -72,7 +73,7 @@ const card = (p, i) => `
 const item = p => `
 <li class="rv" data-id="${p.id}">
   <div class="info"><strong>${p.n}</strong><span>${p.s} · Best time: ${p.se} · About ${inr(p.c)}/day</span></div>
-  <a class="maps" target="_blank" rel="noopener" href="${mapUrl(p.q)}">View on Maps</a>${heart(p.id)}
+  <a class="maps" target="_blank" rel="noopener" href="${mapUrl(p.q)}">View on Maps</a>${heart(p)}
 </li>`;
 
 const by = g => PLACES.filter(p => p.g === g);
@@ -83,14 +84,16 @@ $('#gMore').innerHTML = by('more').map(item).join('');
 function renderTrip() {
   const list = PLACES.filter(p => saved.includes(p.id));
   $('#tripList').innerHTML = list.length
-    ? list.map(p => `<li><strong>${p.n}<small>${p.s} · Best time: ${p.se}</small></strong><span>${inr(p.c)}/day</span>${heart(p.id)}</li>`).join('')
+    ? list.map(p => `<li><strong>${p.n}<small>${p.s} · Best time: ${p.se}</small></strong><span>${inr(p.c)}/day</span>${heart(p)}</li>`).join('')
     : '<li class="empty">Nothing saved yet. Tap a heart to add a place.</li>';
   const sum = list.reduce((t, p) => t + p.c, 0);
   $('#total').textContent = list.length ? `${list.length} place${list.length > 1 ? 's' : ''} saved · about ${inr(sum)} for one day at each` : '';
   const b = $('#badge'); b.textContent = saved.length; b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 300);
   document.querySelectorAll('[data-save]').forEach(h => {
+    const place = PLACES.find(p => p.id === h.dataset.save);
     const on = saved.includes(h.dataset.save);
     h.classList.toggle('on', on); h.setAttribute('aria-pressed', on);
+    if (place) h.setAttribute('aria-label', heartLabel(place));
   });
 }
 
