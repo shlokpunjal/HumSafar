@@ -25,16 +25,29 @@ const PLACES = [
   {id:'kutch',n:'Rann of Kutch',s:'Gujarat',g:'more',d:'A white salt desert, best seen during winter.',se:'Nov–Feb',c:3500,q:'Rann of Kutch, Gujarat'}
 ];
 
-// Photos: a local file in assets/ wins. If it is missing, load the lead photo of a Wikipedia article.
+// Photos load from the lead image of each Wikipedia article.
 const WIKI = {'jaipur':'Hawa_Mahal','varanasi':'Dashashwamedh_Ghat','kerala-backwaters':'Kerala_backwaters','goa':'Fort_Aguada','ladakh':'Pangong_Tso','udaipur':'City_Palace,_Udaipur','rishikesh':'Lakshman_Jhula','andaman':'Radhanagar_Beach','taj-mahal':'Taj_Mahal','hampi':'Hampi','ajanta':'Ajanta_Caves','konark':'Konark_Sun_Temple','khajuraho':'Khajuraho_Group_of_Monuments','red-fort':'Red_Fort'};
-function imgFail(img) {
-  const frame = img.parentNode, title = WIKI[frame.parentNode.dataset.id];
-  if (img.dataset.tried || !title) { img.remove(); frame.classList.add('noimg'); return; }
-  img.dataset.tried = 1;
+function failPhoto(img) {
+  const frame = img.parentNode;
+  img.remove();
+  if (frame) frame.classList.add('noimg');
+}
+
+function loadPhoto(cardEl) {
+  const img = cardEl.querySelector('img');
+  if (!img) return;
+  const title = img.dataset.wiki;
+  if (!title) { failPhoto(img); return; }
   fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title))
-    .then(r => r.json())
-    .then(j => { const u = j.thumbnail && j.thumbnail.source; if (!u) throw 0; img.src = u.replace(/\/\d+px-/, '/500px-'); })
-    .catch(() => { img.remove(); frame.classList.add('noimg'); });
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(j => {
+      const u = j.thumbnail && j.thumbnail.source;
+      if (!u) throw 0;
+      img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+      img.addEventListener('error', () => failPhoto(img), { once: true });
+      img.src = u.replace(/\/\d+px-/, '/500px-');
+    })
+    .catch(() => failPhoto(img));
 }
 
 const $ = s => document.querySelector(s);
@@ -56,7 +69,7 @@ const heart = p => `<button class="heart${saved.includes(p.id) ? ' on' : ''}" da
 const card = (p, i) => `
 <article class="card rv" style="transition-delay:${(i % 4) * 80}ms" data-id="${p.id}">
   <div class="frame" data-name="${p.n}">
-    <img src="assets/${p.id}.jpg" alt="${p.n}, ${p.s}" loading="lazy" onerror="imgFail(this)">
+    <img alt="${p.n}, ${p.s}" data-wiki="${WIKI[p.id] || ''}" decoding="async">
     <span class="stamp">SAVED</span>
   </div>
   ${heart(p)}
@@ -80,6 +93,14 @@ const by = g => PLACES.filter(p => p.g === g);
 $('#gTop').innerHTML = by('top').map(card).join('');
 $('#gUnesco').innerHTML = by('unesco').map(card).join('');
 $('#gMore').innerHTML = by('more').map(item).join('');
+
+// Photos load as cards approach the viewport
+const photoIO = 'IntersectionObserver' in window
+  ? new IntersectionObserver((es, o) => es.forEach(e => {
+      if (e.isIntersecting) { o.unobserve(e.target); loadPhoto(e.target); }
+    }), { rootMargin: '300px 0px' })
+  : null;
+document.querySelectorAll('.card').forEach(c => photoIO ? photoIO.observe(c) : loadPhoto(c));
 
 function renderTrip() {
   const list = PLACES.filter(p => saved.includes(p.id));
