@@ -18,7 +18,7 @@ Clone your fork and open `index.html` in a browser. Nothing to install.
 ## Open a pull request
 - Say what you changed and why.
 - Write `Fixes #` followed by the issue number.
-- Add before and after screenshots for visual changes.
+- Add before and after screenshots for visual changes. (optional)
 
 ## Please note
 - Discuss new libraries in an issue first.
