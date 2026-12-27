@@ -37,6 +37,28 @@
     </div>
   </section>
 
+  <section class="filters" aria-label="Filter places">
+    <div class="filter-row">
+      <div class="field">
+        <span class="flabel" id="fStateLabel">State</span>
+        <button type="button" class="fselect" id="fState" aria-haspopup="listbox" aria-expanded="false" aria-controls="fStateMenu" aria-labelledby="fStateLabel fStateValue"><span class="fselect-value" id="fStateValue">All states</span><span class="fchev" aria-hidden="true"></span></button>
+        <ul class="fmenu" id="fStateMenu" role="listbox" aria-labelledby="fStateLabel" hidden></ul>
+      </div>
+      <div class="field">
+        <span class="flabel" id="fCostLabel">Cost</span>
+        <button type="button" class="fselect" id="fCost" aria-haspopup="listbox" aria-expanded="false" aria-controls="fCostMenu" aria-labelledby="fCostLabel fCostValue"><span class="fselect-value" id="fCostValue">Any cost</span><span class="fchev" aria-hidden="true"></span></button>
+        <ul class="fmenu" id="fCostMenu" role="listbox" aria-labelledby="fCostLabel" hidden></ul>
+      </div>
+      <div class="field">
+        <span class="flabel" id="fMonthLabel">Best month</span>
+        <button type="button" class="fselect" id="fMonth" aria-haspopup="listbox" aria-expanded="false" aria-controls="fMonthMenu" aria-labelledby="fMonthLabel fMonthValue"><span class="fselect-value" id="fMonthValue">Any month</span><span class="fchev" aria-hidden="true"></span></button>
+        <ul class="fmenu" id="fMonthMenu" role="listbox" aria-labelledby="fMonthLabel" hidden></ul>
+      </div>
+      <button type="button" id="fClear" class="fclear">Clear filters</button>
+    </div>
+    <p class="msg fcount" id="fCount" role="status" aria-live="polite"></p>
+  </section>
+
   <section id="top-sites" class="sec">
     <h2>Top destinations</h2>
     <p class="lead">Eight places first-time visitors ask about most.</p>

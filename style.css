@@ -1,5 +1,6 @@
 :root{--bg:#FFF7E8;--surface:#FFFFFF;--ink:#1B1F4B;--primary:#E8731A;--accent:#B5302A;--teal:#1F7A6D;--terra:#A9502F;--pad:max(5vw,calc((100vw - 1240px)/2))}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--bg);color:var(--ink);font-family:'Poppins',sans-serif;line-height:1.6;overflow-x:hidden}
 h1,h2,h3,.logo{font-family:'Yatra One',serif;font-weight:400}
@@ -87,6 +88,34 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:6px;color:var(--terra)}
 .total{font-weight:600;font-size:1.2rem;margin:22px 0}
 .msg{margin-top:16px;font-weight:600;color:var(--teal);min-height:1.6em}
 
+/* filter bar */
+.filters{padding:18px var(--pad) 0}
+.filters+.sec{padding-top:32px}
+.filter-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 18px}
+.field{position:relative;display:flex;flex-direction:column;gap:6px;min-width:180px}
+.flabel{font-weight:600;font-size:.82rem;color:var(--terra)}
+.fselect{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:8px 16px;font:500 .9rem 'Poppins',sans-serif;color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-radius:999px;cursor:pointer;text-align:left;transition:background .15s,box-shadow .15s,transform .15s}
+.fselect:hover{box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
+.fselect[aria-expanded="true"]{background:var(--primary);box-shadow:4px 4px 0 var(--ink)}
+.fselect:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.fchev{flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.fselect[aria-expanded="true"] .fchev{transform:rotate(-135deg) translateY(-2px)}
+.fmenu{position:absolute;top:calc(100% + 8px);left:0;z-index:60;width:max-content;min-width:100%;max-width:calc(100vw - 2*var(--pad));max-height:264px;overflow-y:auto;overscroll-behavior:contain;padding:6px;list-style:none;background:var(--surface);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
+@supports not selector(::-webkit-scrollbar){.fmenu{scrollbar-width:thin;scrollbar-color:var(--teal) var(--bg)}}
+.fmenu::-webkit-scrollbar{width:10px}
+.fmenu::-webkit-scrollbar-track{background:var(--bg);border-radius:999px}
+.fmenu::-webkit-scrollbar-thumb{background:var(--teal);border-radius:999px;border:2px solid var(--bg)}
+.fmenu::-webkit-scrollbar-thumb:hover{background:var(--ink)}
+.fmenu li{padding:9px 12px;border-radius:10px;font-size:.9rem;font-weight:500;line-height:1.35;cursor:pointer}
+.fmenu li.active{background:var(--teal);color:var(--surface)}
+.fmenu li[aria-selected="true"]{font-weight:600}
+.fmenu li[aria-selected="true"]::after{content:"✓";float:right;margin-left:16px}
+.fclear{font:600 .9rem 'Poppins',sans-serif;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--teal);padding:10px 2px;margin-bottom:2px;cursor:pointer}
+.fclear:hover{color:var(--terra);border-color:var(--terra)}
+.filters .msg{margin-top:8px;min-height:0}
+.filters .msg:empty{display:none}
+.no-match{margin:18px 0 0;font-style:italic;color:var(--terra)}
+
 footer{position:relative;overflow:hidden;padding:56px 5vw 120px;text-align:center;background:var(--terra);color:var(--bg)}
 footer>:not(.warli){position:relative;z-index:1}
 .warli{position:absolute;left:0;bottom:16px;width:100%;height:72px;color:var(--bg);opacity:.55;pointer-events:none}
@@ -100,5 +129,12 @@ footer .logo{display:block;margin-bottom:6px;color:var(--bg)}
 @media (max-width:600px){
   .nav nav a:not(.trip-link){display:none}
   .hero{min-height:74vh}.s1{right:-40px;opacity:.9}.sec{padding:56px 5vw}
+  .filters{padding:14px 5vw 0}
+  .filters+.sec{padding-top:26px}
+  .filter-row{gap:12px 14px}
+  .field{flex:1 1 150px;min-width:0}
+  .field:nth-child(2) .fmenu{left:auto;right:0}
+  .fmenu{max-width:calc(100vw - 10vw)}
+  .fclear{flex:0 0 auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}

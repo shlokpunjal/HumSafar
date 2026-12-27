@@ -1,28 +1,28 @@
 // ---------- Data (sample estimates: cost = INR per person per day) ----------
 const PLACES = [
   // Top destinations
-  {id:'jaipur',n:'Jaipur',s:'Rajasthan',g:'top',d:'The Pink City, known for forts, palaces and busy bazaars.',se:'Oct–Mar',c:3500,q:'Jaipur, Rajasthan'},
-  {id:'varanasi',n:'Varanasi',s:'Uttar Pradesh',g:'top',d:'One of India\'s oldest living cities, with ghats and evening aarti on the Ganga.',se:'Oct–Mar',c:2500,q:'Varanasi, Uttar Pradesh'},
-  {id:'kerala-backwaters',n:'Kerala Backwaters',s:'Kerala',g:'top',d:'Slow houseboat journeys through palm-lined canals around Alleppey.',se:'Nov–Feb',c:4500,q:'Alappuzha backwaters, Kerala'},
-  {id:'goa',n:'Goa',s:'Goa',g:'top',d:'Beaches, old churches and a relaxed coastal pace.',se:'Nov–Feb',c:4000,q:'Goa, India'},
-  {id:'ladakh',n:'Leh-Ladakh',s:'Ladakh',g:'top',d:'High-altitude desert, monasteries and clear mountain lakes.',se:'Jun–Sep',c:4500,q:'Leh, Ladakh'},
-  {id:'udaipur',n:'Udaipur',s:'Rajasthan',g:'top',d:'The City of Lakes, with palaces reflected in calm water.',se:'Oct–Mar',c:3500,q:'Udaipur, Rajasthan'},
-  {id:'rishikesh',n:'Rishikesh',s:'Uttarakhand',g:'top',d:'A yoga town on the Ganga, with river rafting nearby.',se:'Sep–Apr',c:2500,q:'Rishikesh, Uttarakhand'},
-  {id:'andaman',n:'Andaman Islands',s:'Andaman & Nicobar',g:'top',d:'Clear water, coral reefs and quiet beaches.',se:'Oct–May',c:6000,q:'Havelock Island, Andaman'},
+  {id:'jaipur',n:'Jaipur',s:'Rajasthan',st:'Rajasthan',g:'top',d:'The Pink City, known for forts, palaces and busy bazaars.',se:'Oct–Mar',mo:[10,11,12,1,2,3],c:3500,q:'Jaipur, Rajasthan'},
+  {id:'varanasi',n:'Varanasi',s:'Uttar Pradesh',st:'Uttar Pradesh',g:'top',d:'One of India\'s oldest living cities, with ghats and evening aarti on the Ganga.',se:'Oct–Mar',mo:[10,11,12,1,2,3],c:2500,q:'Varanasi, Uttar Pradesh'},
+  {id:'kerala-backwaters',n:'Kerala Backwaters',s:'Kerala',st:'Kerala',g:'top',d:'Slow houseboat journeys through palm-lined canals around Alleppey.',se:'Nov–Feb',mo:[11,12,1,2],c:4500,q:'Alappuzha backwaters, Kerala'},
+  {id:'goa',n:'Goa',s:'Goa',st:'Goa',g:'top',d:'Beaches, old churches and a relaxed coastal pace.',se:'Nov–Feb',mo:[11,12,1,2],c:4000,q:'Goa, India'},
+  {id:'ladakh',n:'Leh-Ladakh',s:'Ladakh',st:'Ladakh',g:'top',d:'High-altitude desert, monasteries and clear mountain lakes.',se:'Jun–Sep',mo:[6,7,8,9],c:4500,q:'Leh, Ladakh'},
+  {id:'udaipur',n:'Udaipur',s:'Rajasthan',st:'Rajasthan',g:'top',d:'The City of Lakes, with palaces reflected in calm water.',se:'Oct–Mar',mo:[10,11,12,1,2,3],c:3500,q:'Udaipur, Rajasthan'},
+  {id:'rishikesh',n:'Rishikesh',s:'Uttarakhand',st:'Uttarakhand',g:'top',d:'A yoga town on the Ganga, with river rafting nearby.',se:'Sep–Apr',mo:[9,10,11,12,1,2,3,4],c:2500,q:'Rishikesh, Uttarakhand'},
+  {id:'andaman',n:'Andaman Islands',s:'Andaman & Nicobar',st:'Andaman & Nicobar',g:'top',d:'Clear water, coral reefs and quiet beaches.',se:'Oct–May',mo:[10,11,12,1,2,3,4,5],c:6000,q:'Havelock Island, Andaman'},
   // UNESCO World Heritage sites
-  {id:'taj-mahal',n:'Taj Mahal',s:'Agra, Uttar Pradesh',g:'unesco',d:'White marble mausoleum built by Shah Jahan, a Mughal-era icon.',se:'Oct–Mar',c:3000,q:'Taj Mahal, Agra'},
-  {id:'hampi',n:'Hampi',s:'Karnataka',g:'unesco',d:'Ruins of the Vijayanagara capital among boulder-covered hills.',se:'Oct–Feb',c:2200,q:'Hampi, Karnataka'},
-  {id:'ajanta',n:'Ajanta Caves',s:'Maharashtra',g:'unesco',d:'Rock-cut Buddhist caves known for ancient wall paintings.',se:'Oct–Mar',c:2000,q:'Ajanta Caves, Maharashtra'},
-  {id:'konark',n:'Konark Sun Temple',s:'Odisha',g:'unesco',d:'A 13th-century temple built as a giant chariot of the Sun god.',se:'Oct–Feb',c:2200,q:'Konark Sun Temple, Odisha'},
-  {id:'khajuraho',n:'Khajuraho Temples',s:'Madhya Pradesh',g:'unesco',d:'Medieval temples famous for detailed stone sculpture.',se:'Oct–Mar',c:2200,q:'Khajuraho Group of Monuments'},
-  {id:'red-fort',n:'Red Fort',s:'Delhi',g:'unesco',d:'Red sandstone Mughal fort in the heart of Old Delhi.',se:'Oct–Mar',c:3000,q:'Red Fort, Delhi'},
+  {id:'taj-mahal',n:'Taj Mahal',s:'Agra, Uttar Pradesh',st:'Uttar Pradesh',g:'unesco',d:'White marble mausoleum built by Shah Jahan, a Mughal-era icon.',se:'Oct–Mar',mo:[10,11,12,1,2,3],c:3000,q:'Taj Mahal, Agra'},
+  {id:'hampi',n:'Hampi',s:'Karnataka',st:'Karnataka',g:'unesco',d:'Ruins of the Vijayanagara capital among boulder-covered hills.',se:'Oct–Feb',mo:[10,11,12,1,2],c:2200,q:'Hampi, Karnataka'},
+  {id:'ajanta',n:'Ajanta Caves',s:'Maharashtra',st:'Maharashtra',g:'unesco',d:'Rock-cut Buddhist caves known for ancient wall paintings.',se:'Oct–Mar',mo:[10,11,12,1,2,3],c:2000,q:'Ajanta Caves, Maharashtra'},
+  {id:'konark',n:'Konark Sun Temple',s:'Odisha',st:'Odisha',g:'unesco',d:'A 13th-century temple built as a giant chariot of the Sun god.',se:'Oct–Feb',mo:[10,11,12,1,2],c:2200,q:'Konark Sun Temple, Odisha'},
+  {id:'khajuraho',n:'Khajuraho Temples',s:'Madhya Pradesh',st:'Madhya Pradesh',g:'unesco',d:'Medieval temples famous for detailed stone sculpture.',se:'Oct–Mar',mo:[10,11,12,1,2,3],c:2200,q:'Khajuraho Group of Monuments'},
+  {id:'red-fort',n:'Red Fort',s:'Delhi',st:'Delhi',g:'unesco',d:'Red sandstone Mughal fort in the heart of Old Delhi.',se:'Oct–Mar',mo:[10,11,12,1,2,3],c:3000,q:'Red Fort, Delhi'},
   // More places
-  {id:'pandharpur',n:'Pandharpur',s:'Maharashtra',g:'more',d:'Home of the Vitthal temple on the Chandrabhaga river.',se:'Oct–Feb',c:1500,q:'Vitthal Rukmini Temple, Pandharpur'},
-  {id:'mysuru',n:'Mysuru',s:'Karnataka',g:'more',d:'A palace city, lit up during Dasara.',se:'Oct–Mar',c:2500,q:'Mysore Palace, Karnataka'},
-  {id:'amritsar',n:'Amritsar',s:'Punjab',g:'more',d:'The Golden Temple and its community kitchen.',se:'Oct–Mar',c:2500,q:'Golden Temple, Amritsar'},
-  {id:'darjeeling',n:'Darjeeling',s:'West Bengal',g:'more',d:'Tea gardens and Himalayan views.',se:'Mar–May, Oct–Nov',c:3000,q:'Darjeeling, West Bengal'},
-  {id:'spiti',n:'Spiti Valley',s:'Himachal Pradesh',g:'more',d:'Remote mountain villages and old monasteries.',se:'Jun–Sep',c:3500,q:'Spiti Valley, Himachal Pradesh'},
-  {id:'kutch',n:'Rann of Kutch',s:'Gujarat',g:'more',d:'A white salt desert, best seen during winter.',se:'Nov–Feb',c:3500,q:'Rann of Kutch, Gujarat'}
+  {id:'pandharpur',n:'Pandharpur',s:'Maharashtra',st:'Maharashtra',g:'more',d:'Home of the Vitthal temple on the Chandrabhaga river.',se:'Oct–Feb',mo:[10,11,12,1,2],c:1500,q:'Vitthal Rukmini Temple, Pandharpur'},
+  {id:'mysuru',n:'Mysuru',s:'Karnataka',st:'Karnataka',g:'more',d:'A palace city, lit up during Dasara.',se:'Oct–Mar',mo:[10,11,12,1,2,3],c:2500,q:'Mysore Palace, Karnataka'},
+  {id:'amritsar',n:'Amritsar',s:'Punjab',st:'Punjab',g:'more',d:'The Golden Temple and its community kitchen.',se:'Oct–Mar',mo:[10,11,12,1,2,3],c:2500,q:'Golden Temple, Amritsar'},
+  {id:'darjeeling',n:'Darjeeling',s:'West Bengal',st:'West Bengal',g:'more',d:'Tea gardens and Himalayan views.',se:'Mar–May, Oct–Nov',mo:[3,4,5,10,11],c:3000,q:'Darjeeling, West Bengal'},
+  {id:'spiti',n:'Spiti Valley',s:'Himachal Pradesh',st:'Himachal Pradesh',g:'more',d:'Remote mountain villages and old monasteries.',se:'Jun–Sep',mo:[6,7,8,9],c:3500,q:'Spiti Valley, Himachal Pradesh'},
+  {id:'kutch',n:'Rann of Kutch',s:'Gujarat',st:'Gujarat',g:'more',d:'A white salt desert, best seen during winter.',se:'Nov–Feb',mo:[11,12,1,2],c:3500,q:'Rann of Kutch, Gujarat'}
 ];
 
 // Photos load from the lead image of each Wikipedia article.
@@ -170,3 +170,155 @@ if (fine && !calm) {
 }
 
 renderTrip();
+
+// ---------- Filter places (state / cost / best month) ----------
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const COST_OPTIONS = [
+  {v:'', t:'Any cost'},
+  {v:'low', t:'Under ₹2,500/day'},
+  {v:'mid', t:'₹2,500–₹4,000/day'},
+  {v:'high', t:'Over ₹4,000/day'},
+];
+const STATE_OPTIONS = [{v:'', t:'All states'}, ...[...new Set(PLACES.map(p => p.st))].sort().map(st => ({v:st, t:st}))];
+const MONTH_OPTIONS = [{v:'', t:'Any month'}, ...MONTHS.map((m, i) => ({v:String(i + 1), t:m}))];
+
+const filterValues = {state:'', cost:'', month:''};
+const filterFields = [];
+
+function syncFilterField(f) {
+  const selected = Math.max(0, f.options.findIndex(o => o.v === f.value));
+  f.items.forEach((li, i) => {
+    li.setAttribute('aria-selected', String(i === selected));
+    li.classList.toggle('active', f.open && i === f.active);
+  });
+  f.valueEl.textContent = f.options[selected].t;
+  f.btn.setAttribute('aria-expanded', String(f.open));
+  f.menu.hidden = !f.open;
+  if (f.open) f.btn.setAttribute('aria-activedescendant', f.items[f.active].id);
+  else f.btn.removeAttribute('aria-activedescendant');
+  if (f.open) f.items[f.active].scrollIntoView({block:'nearest'});
+}
+
+function closeFilter(f, refocus) {
+  if (!f.open) return;
+  f.open = false;
+  syncFilterField(f);
+  if (refocus) f.btn.focus();
+}
+
+function closeAllFilters() { filterFields.forEach(f => closeFilter(f, false)); }
+
+function openFilter(f) {
+  closeAllFilters();
+  f.open = true;
+  const selected = f.options.findIndex(o => o.v === f.value);
+  f.active = selected >= 0 ? selected : 0;
+  syncFilterField(f);
+}
+
+function moveFilterActive(f, i) {
+  const n = f.items.length;
+  f.active = ((i % n) + n) % n;
+  syncFilterField(f);
+}
+
+function chooseFilter(f, i) {
+  f.value = f.options[i].v;
+  filterValues[f.key] = f.value;
+  f.active = i;
+  closeFilter(f, true);
+  applyFilters();
+}
+
+function initFilter(idBase, key, options) {
+  const btn = $('#' + idBase), menu = $('#' + idBase + 'Menu'), valueEl = $('#' + idBase + 'Value');
+  btn.setAttribute('role', 'combobox');
+  btn.setAttribute('aria-autocomplete', 'none');
+  const items = options.map((o, i) => {
+    const li = document.createElement('li');
+    li.id = menu.id + '-opt-' + i;
+    li.setAttribute('role', 'option');
+    li.dataset.i = String(i);
+    li.textContent = o.t;
+    menu.appendChild(li);
+    return li;
+  });
+  const f = {key, options, items, value:'', active:0, open:false, btn, menu, valueEl};
+  filterFields.push(f);
+  syncFilterField(f);
+
+  btn.addEventListener('click', () => f.open ? closeFilter(f, false) : openFilter(f));
+  btn.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!f.open) openFilter(f);
+      else moveFilterActive(f, f.active + (e.key === 'ArrowDown' ? 1 : -1));
+    } else if (f.open && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      chooseFilter(f, f.active);
+    } else if (f.open && e.key === 'Home') {
+      e.preventDefault(); moveFilterActive(f, 0);
+    } else if (f.open && e.key === 'End') {
+      e.preventDefault(); moveFilterActive(f, f.items.length - 1);
+    } else if (f.open && e.key === 'Escape') {
+      e.preventDefault(); closeFilter(f, true);
+    }
+  });
+  menu.addEventListener('click', e => {
+    const li = e.target.closest('li[role="option"]');
+    if (li) chooseFilter(f, +li.dataset.i);
+  });
+  menu.addEventListener('mousemove', e => {
+    const li = e.target.closest('li[role="option"]');
+    if (li && +li.dataset.i !== f.active) moveFilterActive(f, +li.dataset.i);
+  });
+  return f;
+}
+
+const costBucket = c => c < 2500 ? 'low' : c <= 4000 ? 'mid' : 'high';
+function matchesFilters(p) {
+  if (filterValues.state && p.st !== filterValues.state) return false;
+  if (filterValues.cost && costBucket(p.c) !== filterValues.cost) return false;
+  if (filterValues.month && !p.mo.includes(+filterValues.month)) return false;
+  return true;
+}
+
+function applyFilters() {
+  const active = !!(filterValues.state || filterValues.cost || filterValues.month);
+  const visible = new Set(PLACES.filter(matchesFilters).map(p => p.id));
+  let shown = 0;
+  document.querySelectorAll('#gTop .card, #gUnesco .card, #gMore > li').forEach(el => {
+    const on = visible.has(el.dataset.id);
+    el.hidden = !on;
+    if (on) shown++;
+  });
+  [['#gTop', '#top-sites'], ['#gUnesco', '#unesco'], ['#gMore', '#more']].forEach(([grid, sec]) => {
+    const parent = $(sec);
+    const empty = !$(grid).querySelector(':scope > :not([hidden])');
+    let note = parent.querySelector('.no-match');
+    if (empty) {
+      if (!note) { note = document.createElement('p'); note.className = 'no-match'; note.textContent = 'No places match these filters here.'; parent.appendChild(note); }
+    } else if (note) note.remove();
+  });
+  $('#fCount').textContent = active ? `Showing ${shown} of ${PLACES.length} places` : '';
+}
+
+initFilter('fState', 'state', STATE_OPTIONS);
+initFilter('fCost', 'cost', COST_OPTIONS);
+initFilter('fMonth', 'month', MONTH_OPTIONS);
+
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.field')) closeAllFilters(); });
+document.addEventListener('keydown', e => { if (e.key === 'Tab') closeAllFilters(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && filterFields.some(f => f.open)) {
+    const open = filterFields.find(f => f.open);
+    closeFilter(open, true);
+  }
+});
+
+$('#fClear').addEventListener('click', () => {
+  filterFields.forEach(f => { f.value = ''; f.active = 0; filterValues[f.key] = ''; syncFilterField(f); });
+  closeAllFilters();
+  applyFilters();
+});
+applyFilters();
