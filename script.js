@@ -170,3 +170,28 @@ if (fine && !calm) {
 }
 
 renderTrip();
+
+// ---------- Collapsible nav (phones) ----------
+const navEl = $('.nav'), navToggle = $('#navToggle'), navMenu = $('#navMenu');
+
+function syncNavHeight() {
+  document.documentElement.style.setProperty('--nav-h', navEl.getBoundingClientRect().height + 'px');
+}
+
+function setNav(open) {
+  navEl.classList.toggle('is-open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+}
+
+navToggle.addEventListener('click', () => setNav(!navEl.classList.contains('is-open')));
+navMenu.addEventListener('click', e => { if (e.target.closest('a')) setNav(false); });
+document.addEventListener('click', e => { if (navEl.classList.contains('is-open') && !e.target.closest('.nav')) setNav(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && navEl.classList.contains('is-open')) { setNav(false); navToggle.focus(); }
+});
+matchMedia('(min-width: 601px)').addEventListener('change', e => { if (e.matches) setNav(false); });
+
+syncNavHeight();
+window.addEventListener('resize', syncNavHeight);
+window.addEventListener('load', syncNavHeight);

@@ -16,12 +16,17 @@
 
 <header class="nav">
   <a class="logo" href="#top">HumSafar</a>
-  <nav>
-    <a href="#top-sites">Top sites</a>
-    <a href="#unesco">UNESCO</a>
-    <a href="#more">More places</a>
+  <div class="nav-actions">
+    <nav id="navMenu" aria-label="Sections">
+      <a href="#top-sites">Top sites</a>
+      <a href="#unesco">UNESCO</a>
+      <a href="#more">More places</a>
+    </nav>
     <a href="#trip" class="trip-link">My Trip <span id="badge">0</span></a>
-  </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
 
 <main id="top">
