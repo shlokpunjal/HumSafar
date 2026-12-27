@@ -8,7 +8,6 @@ Clone your fork and open `index.html` in a browser. Nothing to install.
 ## Pick something
 - Check the [open issues](https://github.com/shlokpunjal/HumSafar/issues).
 - New here? Look for the `good first issue` label.
-- Comment on the issue and wait for a reply before you start.
 - For a new idea, open an issue first.
 
 ## Make the change
