@@ -58,10 +58,27 @@
   <section id="trip" class="sec alt">
     <h2>My Trip</h2>
     <p class="lead">Tap the heart on any place to save it here.</p>
+    <div class="join-banner" id="joinBanner" hidden>
+      <p id="joinText"></p>
+      <button class="btn" id="joinBtn" type="button">Join this trip</button>
+    </div>
     <ul class="trip-list" id="tripList"></ul>
     <p class="total" id="total"></p>
-    <button class="btn" id="req" type="button">Request this trip</button>
+    <div class="trip-actions">
+      <button class="btn" id="share" type="button">Share My Trip</button>
+      <button class="btn" id="party" type="button">Gather a party</button>
+      <button class="btn" id="req" type="button">Request this trip</button>
+    </div>
     <p class="msg" id="msg" role="status"></p>
+    <div class="qr-panel" id="qrPanel" hidden>
+      <p class="qr-title">Scan to join this trip</p>
+      <canvas id="qrCanvas" class="qr-canvas" role="img" aria-label="QR code for the join link"></canvas>
+      <code class="qr-link" id="qrLink"></code>
+      <div class="qr-actions">
+        <a class="btn ghost" id="qrDownload" download="humsafar-trip-qr.png">Download QR</a>
+        <button class="btn ghost" id="qrHide" type="button">Hide QR</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -83,6 +100,7 @@
   </svg>
 </footer>
 
+<script src="qr.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -102,3 +102,16 @@ footer .logo{display:block;margin-bottom:6px;color:var(--bg)}
   .hero{min-height:74vh}.s1{right:-40px;opacity:.9}.sec{padding:56px 5vw}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* share / gather a party */
+.trip-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.join-banner{margin:18px 0 10px;padding:18px 22px;background:var(--bg);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
+.join-banner p{font-weight:600;margin-bottom:14px}
+.qr-panel{margin-top:22px;padding:22px;max-width:420px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:var(--bg);border:2px dashed var(--ink);border-radius:16px}
+.qr-panel[hidden]{display:none}
+.qr-title{font-family:'Yatra One',serif;font-size:1.3rem;color:var(--teal)}
+.qr-canvas{width:220px;max-width:100%;height:auto;aspect-ratio:1;background:var(--surface);border:2px solid var(--ink);border-radius:12px;image-rendering:pixelated}
+.qr-link{display:block;width:100%;padding:8px 10px;font:500 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-radius:10px;word-break:break-all;user-select:all}
+.qr-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ghost{background:var(--surface)}
+@media (max-width:600px){.trip-actions .btn,.qr-actions .btn{padding:11px 20px;font-size:.92rem}.qr-panel{padding:18px}}

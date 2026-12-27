@@ -126,6 +126,7 @@ document.addEventListener('click', e => {
   const adding = !saved.includes(id);
   saved = adding ? [...saved, id] : saved.filter(x => x !== id);
   persist(); renderTrip();
+  if (!$('#qrPanel').hidden) paintQR();
   const cardEl = h.closest('.card'), frame = cardEl && cardEl.querySelector('.frame');
   if (adding && frame) { frame.classList.remove('stamping'); void frame.offsetWidth; frame.classList.add('stamping'); }
 });
@@ -170,3 +171,83 @@ if (fine && !calm) {
 }
 
 renderTrip();
+
+// ---------- Share My Trip + Gather a party (join link) ----------
+function tripPlaces() { return PLACES.filter(p => saved.includes(p.id)); }
+
+function tripSummary() {
+  const list = tripPlaces();
+  if (!list.length) return '';
+  const lines = list.map((p, i) => `${i + 1}. ${p.n}, ${p.s} — Best time: ${p.se} — About ${inr(p.c)}/day`);
+  const sum = list.reduce((t, p) => t + p.c, 0);
+  return [
+    `My HumSafar trip (${list.length} place${list.length > 1 ? 's' : ''})`,
+    ...lines,
+    `Total: about ${inr(sum)} per day for one day at each place`
+  ].join('\n');
+}
+
+function tripLink() {
+  // works on https, localhost and file:// (where location.origin is "null")
+  const base = location.href.split('?')[0].split('#')[0];
+  return base + '?trip=' + saved.join(','); // ids are [a-z-], commas are valid in a query string
+}
+
+function paintQR() {
+  const panel = $('#qrPanel');
+  if (!saved.length || !window.QR) { panel.hidden = true; return false; }
+  const canvas = $('#qrCanvas');
+  const px = 264 * Math.min(3, window.devicePixelRatio || 1);
+  if (!QR.render(canvas, tripLink(), px)) { panel.hidden = true; return false; }
+  $('#qrLink').textContent = tripLink();
+  canvas.setAttribute('aria-label', 'QR code for the join link ' + tripLink());
+  $('#qrDownload').href = canvas.toDataURL('image/png');
+  panel.hidden = false;
+  return true;
+}
+
+$('#qrHide').addEventListener('click', () => { $('#qrPanel').hidden = true; });
+
+$('#share').addEventListener('click', async () => {
+  const text = tripSummary();
+  if (!text) { $('#msg').textContent = 'Save at least one place first, then share your trip.'; return; }
+  if (!navigator.share) { $('#msg').textContent = 'Sharing is not supported on this browser.'; return; }
+  try { await navigator.share({ title: 'My HumSafar trip', text }); }
+  catch (e) { /* user cancelled the share sheet */ }
+});
+
+$('#party').addEventListener('click', async () => {
+  if (!saved.length) { $('#msg').textContent = 'Save at least one place first, then gather a party.'; return; }
+  $('#msg').textContent = '';
+  if (!paintQR()) { $('#msg').textContent = 'This trip is too long for a QR code — use Share My Trip instead.'; return; }
+  const url = tripLink();
+  const text = tripSummary() + '\nJoin my trip: ' + url;
+  if (!navigator.share) { $('#msg').textContent = 'QR ready — scan it, or send the link below.'; return; }
+  try { await navigator.share({ title: 'Join my HumSafar trip', text, url }); }
+  catch (e) { /* user closed the share sheet; the QR stays visible */ }
+});
+
+// Join a trip from a ?trip=id1,id2 link
+(function initJoin() {
+  const raw = new URLSearchParams(location.search).get('trip');
+  if (!raw) return;
+  const ids = raw.split(',').filter(id => PLACES.some(p => p.id === id));
+  if (!ids.length) return;
+  const names = PLACES.filter(p => ids.includes(p.id)).map(p => p.n);
+  $('#joinText').textContent = `You're invited to a trip with ${ids.length} place${ids.length > 1 ? 's' : ''}: ${names.join(', ')}.`;
+  $('#joinBanner').hidden = false;
+  // drop ?trip from the address bar so a refresh does not re-offer the same invite
+  try {
+    const u = new URL(location.href);
+    u.searchParams.delete('trip');
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  } catch (e) { /* some browsers block replaceState on file:// — harmless */ }
+  $('#joinBtn').addEventListener('click', () => {
+    saved = [...new Set([...saved, ...ids])];
+    persist(); renderTrip();
+    $('#joinBanner').hidden = true;
+    $('#msg').textContent = 'Joined the trip! ' + ids.length + ' place' + (ids.length > 1 ? 's' : '') + ' added to My Trip.';
+    if (!$('#qrPanel').hidden) paintQR();
+  });
+})();
+
